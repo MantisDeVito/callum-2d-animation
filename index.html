@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Callum Sowden — 2D Animation &amp; Motion Design</title>
+<style>
+  *{margin:0;box-sizing:border-box}
+  body{background:#0a0d12;color:#e6edf3;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 22px 80px}
+  header{margin-bottom:14px}
+  h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-.6px}
+  .role{margin-top:4px;font-size:clamp(15px,2vw,18px);font-weight:600;color:#79c0ff;letter-spacing:.2px}
+  .sub{color:#9aa4b0;margin-top:12px;font-size:15.5px;max-width:680px}
+  .meta{margin-top:16px;color:#6e7681;font-size:13px}
+  h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9aa4b0;margin:42px 2px 16px;display:flex;align-items:center;gap:10px}
+  h2 .n{font-size:12px;background:#161c25;border:1px solid #222b36;color:#79c0ff;border-radius:999px;padding:2px 9px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+  .c{background:#11161d;border:1px solid #222b36;border-radius:14px;overflow:hidden;transition:.18s}
+  .c:hover{border-color:#303b48;transform:translateY(-2px)}
+  .p{aspect-ratio:4/3;background:#0d1117}
+  .p iframe{width:100%;height:100%;border:0;display:block}
+  figcaption{padding:12px 14px;font-size:14px;font-weight:600;color:#c9d1d9}
+  footer{margin-top:54px;padding-top:22px;border-top:1px solid #1b232d;color:#6e7681;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1>Callum Sowden</h1>
+    <div class="role">2D Animation &amp; Motion Design</div>
+    <div class="sub">A selection of coded 2D motion-design pieces I've built from scratch — logo reveals, animated titles, kinetic type, data-viz and physics-driven motion. Every piece below plays on loop. Happy to put together a bespoke sample on your brief.</div>
+    <div class="meta">33 samples</div>
+  </header>
+  
+  <h2>Coded originals <span class="n">9</span></h2>
+  <div class="grid"><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.floor{position:absolute;left:12%;right:12%;bottom:14%;height:2px;background:#2a3340}
+   .ball{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fc1ff,#2f7fe0);transform-origin:bottom center;will-change:transform}</style></head><body><div class=&quot;floor&quot;></div><div class=&quot;ball&quot; id=&quot;ball&quot;></div><script>const ball=document.getElementById('ball');const R=23;
+   let W,H,floorY,cx; function dims(){W=innerWidth;H=innerHeight;floorY=H*0.86;cx=W/2;} dims(); addEventListener('resize',dims);
+   /* canonical easeOutBounce — same rubber-ball curve as effects-library/ease-curves.html */
+   function bounce(t){const n=7.5625,d=2.75; if(t<1/d)return n*t*t; if(t<2/d){t-=1.5/d;return n*t*t+0.75;} if(t<2.5/d){t-=2.25/d;return n*t*t+0.9375;} t-=2.625/d;return n*t*t+0.984375;}
+   const DROP=1.55, PAUSE=0.5, TOTAL=DROP+PAUSE;
+   let start=null, prevVal=0, prevVel=0, lastEl=0, squash=0;
+   function loop(ts){
+     if(start==null)start=ts; let el=((ts-start)/1000)%TOTAL;
+     let wrapped=el<lastEl; lastEl=el;
+     let value = el<DROP ? bounce(el/DROP) : 1;
+     if(wrapped){prevVal=value;prevVel=0;squash=0;}
+     let vel=(value-prevVal)*60;                 // +ve = falling toward floor
+     if(prevVel>0 && vel<=0 && value>0.9) squash=Math.min(Math.abs(prevVel)*0.042,0.15); // impact pulse
+     prevVal=value; prevVel=vel;
+     squash=Math.max(0,squash-0.03);             // brief decay (~6 frames)
+     let sx, sy;
+     if(squash>0.004){ sy=1-squash; sx=1/sy; }   // contact: flatten & widen, volume-preserved
+     else { let st=Math.min(Math.abs(vel)*0.034,0.12); sy=1+st; sx=1/sy; } // motion stretch
+     let cyTop=R, cyFloor=floorY-R, cy=cyTop+value*(cyFloor-cyTop);
+     ball.style.transform='translate('+(cx-R).toFixed(1)+'px,'+(cy-R).toFixed(1)+'px) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
+     requestAnimationFrame(loop);
+   }
+   requestAnimationFrame(loop);</script></body></html>"></iframe></div><figcaption>Ball drop — squash &amp; stretch</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}</style></head><body><canvas id=&quot;cv&quot; style=&quot;width:100%;height:100%&quot;></canvas><script>const c=document.getElementById('cv'),x=c.getContext('2d');
+   function size(){c.width=innerWidth||300;c.height=innerHeight||225}size();addEventListener('resize',size);
+   const cols=['#4da3ff','#3fb950','#e3b341','#f778ba','#a371f7','#7ee787'];
+   const g=1700, eWall=0.74, eBall=0.82; let balls=[], ci=0, last=null, spawnT=0;
+   function spawn(){const r=12+Math.random()*9; balls.push({x:r+8+Math.random()*(c.width-2*r-16), y:r+6, r, vx:(Math.random()-.5)*180, vy:0, m:r*r, c:cols[(ci++)%cols.length], born:performance.now()});}
+   for(let i=0;i<4;i++)spawn();
+   function step(dt){
+     for(const b of balls){ b.vy+=g*dt; b.x+=b.vx*dt; b.y+=b.vy*dt;
+       if(b.y+b.r>c.height){b.y=c.height-b.r; b.vy=-b.vy*eWall;}
+       if(b.x-b.r<0){b.x=b.r; b.vx=-b.vx*eWall;}
+       if(b.x+b.r>c.width){b.x=c.width-b.r; b.vx=-b.vx*eWall;} }
+     for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+       const a=balls[i],b=balls[j]; let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,ov=a.r+b.r-d;
+       if(ov>0){ const nx=dx/d,ny=dy/d,tot=a.m+b.m;
+         a.x-=nx*ov*(b.m/tot); a.y-=ny*ov*(b.m/tot); b.x+=nx*ov*(a.m/tot); b.y+=ny*ov*(a.m/tot);
+         const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+         if(vn<0){ const imp=-(1+eBall)*vn/(1/a.m+1/b.m); a.vx-=imp*nx/a.m; a.vy-=imp*ny/a.m; b.vx+=imp*nx/b.m; b.vy+=imp*ny/b.m; } } }
+     const now=performance.now();
+     balls=balls.filter(b=> !(Math.abs(b.vy)<22 && b.y+b.r>c.height-1.5 && now-b.born>3800));
+     if(balls.length>9) balls.splice(0, balls.length-9);
+   }
+   function loop(t){ if(last==null)last=t; let dt=Math.min((t-last)/1000,0.032); last=t;
+     step(dt);
+     if(t-spawnT>1200 && balls.length<9){spawnT=t; spawn();}
+     x.clearRect(0,0,c.width,c.height);
+     for(const b of balls){x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fillStyle=b.c;x.fill();}
+     requestAnimationFrame(loop);
+   }
+   requestAnimationFrame(loop);</script></body></html>"></iframe></div><figcaption>Gravity + collision</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.piv{position:absolute;left:50%;width:10px;height:10px;background:#2a3340;border-radius:50%;transform:translateX(-50%)}
+   .arm{position:absolute;left:50%;width:3px;background:linear-gradient(#3a4655,#2a3340);transform-origin:top center;will-change:transform}
+   .bob{position:absolute;left:50%;bottom:0;width:36px;height:36px;margin-left:-18px;margin-bottom:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd479,#e3a020);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+   .tap{position:absolute;font-size:26px;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}</style></head><body><div class=&quot;piv&quot; id=&quot;piv&quot;></div><div class=&quot;arm&quot; id=&quot;arm&quot;><div class=&quot;bob&quot;></div></div><div class=&quot;tap&quot; id=&quot;tap&quot;>🤚</div><script>const piv=document.getElementById('piv'),arm=document.getElementById('arm'),hand=document.getElementById('tap');
+   let W,H,cx,pivotY,L;
+   function dims(){W=innerWidth;H=innerHeight;cx=W/2;pivotY=H*0.15;L=H*0.55;
+     arm.style.top=pivotY+'px';arm.style.height=L+'px';piv.style.top=(pivotY-5)+'px';}
+   dims();addEventListener('resize',dims);
+   const eOut=p=>1-Math.pow(1-p,3), eIn=p=>p*p*p, eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+   const k=28, c=1.6, TA=0.62;            // pendulum gravity/length, damping, pull-back angle (rad)
+   const RE=0.55, DR=0.85, EX=0.55;       // reach / drag / release-exit durations
+   let theta=0, omega=0, last=null;
+   let phase='swing', pt=0, exiting=false, et=0, exX=0, exY=0;
+   const bob=th=>[cx+L*Math.sin(th), pivotY+L*Math.cos(th)];
+   function setHand(x,y,rot,op){hand.style.opacity=(op==null?1:op);hand.style.left=x+'px';hand.style.top=y+'px';hand.style.transform='translate(-50%,-50%) rotate('+rot.toFixed(1)+'deg)';}
+   function loop(ts){
+     if(last==null)last=ts; let dt=Math.min((ts-last)/1000,0.032); last=ts;
+     if(phase==='swing'){
+       let acc=-k*Math.sin(theta)-c*omega; omega+=acc*dt; theta+=omega*dt;   // free damped swing
+       if(!exiting && Math.abs(theta)<0.03 && Math.abs(omega)<0.12){ phase='reach'; pt=0; hand.textContent='🤚'; }
+     } else if(phase==='reach'){                                            // back of hand arcs in to the bob
+       pt+=dt; let p=eOut(Math.min(pt/RE,1)), mt=1-p; theta=0; omega=0;
+       let g=bob(0);
+       let P0=[cx+W*0.30, g[1]+H*0.55], P1=[cx-W*0.05, g[1]+H*0.26], P2=[g[0], g[1]+16]; // curved sweep in
+       let x=mt*mt*P0[0]+2*mt*p*P1[0]+p*p*P2[0], y=mt*mt*P0[1]+2*mt*p*P1[1]+p*p*P2[1];
+       setHand(x, y, -22+22*p);
+       if(pt>=RE){ phase='drag'; pt=0; hand.textContent='🤛'; }             // fist closes
+     } else if(phase==='drag'){                                            // pulls the bob back along its arc
+       pt+=dt; let p=eInOut(Math.min(pt/DR,1)); theta=TA*p; omega=0;
+       let b=bob(theta); setHand(b[0], b[1]+16, theta*40);
+       if(pt>=DR){ phase='swing'; omega=0; exiting=true; et=0; exX=b[0]; exY=b[1]+16; hand.textContent='🤚'; } // release: let physics take over
+     }
+     if(exiting){                                                          // hand opens & moves away as it swings
+       et+=dt; let p=eIn(Math.min(et/EX,1));
+       setHand(exX+p*W*0.45, exY+p*H*0.5, 18*p, 1-Math.max(0,(p-0.6)/0.4));
+       if(et>=EX){ exiting=false; hand.style.opacity=0; }
+     } else if(phase==='swing'){ hand.style.opacity=0; }
+     arm.style.transform='translateX(-50%) rotate('+(-theta*180/Math.PI).toFixed(2)+'deg)'; // CSS rotate is clockwise; negate so +theta = right, matching bob()
+     requestAnimationFrame(loop);
+   }
+   requestAnimationFrame(loop);</script></body></html>"></iframe></div><figcaption>Pendulum — grab, drag &amp; release</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}svg{width:56%;height:56%;animation:cont 4s ease infinite}
+   .sh{fill:none;stroke:#4da3ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300;animation:dr 4s ease infinite}
+   .tk{fill:none;stroke:#3fb950;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:dr 4s ease infinite;animation-delay:.9s}
+   @keyframes dr{0%{stroke-dashoffset:var(--l,300)}40%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+   @keyframes cont{0%{opacity:0}8%{opacity:1}90%{opacity:1}100%{opacity:0}}</style></head><body><svg viewBox=&quot;0 0 100 100&quot;><path class=&quot;sh&quot; d=&quot;M50 10 L84 23 V50 C84 72 50 90 50 90 C50 90 16 72 16 50 V23 Z&quot;/><path class=&quot;tk&quot; d=&quot;M34 50 L46 63 L68 36&quot;/></svg><script></script></body></html>"></iframe></div><figcaption>Self-drawing icon (trust / governance)</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.wrap{text-align:center}.n{font-size:64px;font-weight:800;color:#79c0ff;letter-spacing:-1px}.lbl{font-size:14px;color:#8b949e;margin-top:6px;letter-spacing:.4px}</style></head><body><div class=&quot;wrap&quot;><div class=&quot;n&quot; id=&quot;n&quot;>0%</div><div class=&quot;lbl&quot;>Director confidence index</div></div><script>const el=document.getElementById('n');const T=94;
+   function run(){let t0=null;const dur=1900;
+    function step(ts){if(!t0)t0=ts;let p=Math.min((ts-t0)/dur,1);let e=1-Math.pow(1-p,3);el.textContent=Math.round(e*T)+'%';if(p<1)requestAnimationFrame(step);else setTimeout(()=>{el.textContent='0%';setTimeout(run,400)},1300)}
+    requestAnimationFrame(step)}
+   run();</script></body></html>"></iframe></div><figcaption>Animated stat counter</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.chart{display:flex;align-items:flex-end;gap:14px;height:55%;padding-bottom:2px;border-bottom:2px solid #2a3340}
+   .bar{width:30px;background:linear-gradient(180deg,#4da3ff,#2f6fd0);border-radius:5px 5px 0 0;height:0;animation:gr 3.4s ease-in-out infinite}
+   @keyframes gr{0%{height:0}35%{height:var(--h)}82%{height:var(--h)}100%{height:0}}</style></head><body><div class=&quot;chart&quot;>
+    <div class=&quot;bar&quot; style=&quot;--h:38%;animation-delay:0s&quot;></div>
+    <div class=&quot;bar&quot; style=&quot;--h:62%;animation-delay:.12s&quot;></div>
+    <div class=&quot;bar&quot; style=&quot;--h:48%;animation-delay:.24s&quot;></div>
+    <div class=&quot;bar&quot; style=&quot;--h:86%;animation-delay:.36s&quot;></div>
+    <div class=&quot;bar&quot; style=&quot;--h:70%;animation-delay:.48s&quot;></div>
+   </div><script></script></body></html>"></iframe></div><figcaption>Bar chart build</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.wrap{position:relative;width:60%;height:60%}svg{width:100%;height:100%;transform:rotate(-90deg)}
+   .bg{fill:none;stroke:#1d2530;stroke-width:12}
+   .fg{fill:none;stroke:#7ee787;stroke-width:12;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;animation:fi 4s ease-in-out infinite}
+   .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#7ee787}
+   @keyframes fi{0%{stroke-dashoffset:283}42%{stroke-dashoffset:79}85%{stroke-dashoffset:79}100%{stroke-dashoffset:283}}</style></head><body><div class=&quot;wrap&quot;><svg viewBox=&quot;0 0 100 100&quot;><circle class=&quot;bg&quot; cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;45&quot;/><circle class=&quot;fg&quot; cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;45&quot;/></svg><div class=&quot;pct&quot;>72%</div></div><script></script></body></html>"></iframe></div><figcaption>Donut ring fill</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.line{font-size:30px;font-weight:800;text-align:center;line-height:1.25;max-width:90%}
+   .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wi 4.5s ease infinite both}
+   .w.key{color:#79c0ff}
+   @keyframes wi{0%{opacity:0;transform:translateY(14px)}11%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}</style></head><body><div class=&quot;line&quot;>
+    <span class=&quot;w&quot; style=&quot;animation-delay:0s&quot;>Good</span>
+    <span class=&quot;w&quot; style=&quot;animation-delay:.18s&quot;>governance</span>
+    <span class=&quot;w&quot; style=&quot;animation-delay:.36s&quot;>builds</span>
+    <span class=&quot;w key&quot; style=&quot;animation-delay:.54s&quot;>trust.</span>
+   </div><script></script></body></html>"></iframe></div><figcaption>Kinetic typography</figcaption></figure><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}</style></head><body><div id=&quot;eq&quot; style=&quot;display:flex;gap:6px;align-items:center;height:50%&quot;></div><script>const eq=document.getElementById('eq');const cols=['#4da3ff','#7ee787','#e3b341','#f778ba','#a371f7'];
+   for(let i=0;i<14;i++){const b=document.createElement('div');b.style.cssText='width:9px;height:100%;border-radius:5px;transform-origin:center;background:'+cols[i%cols.length]+';transform:scaleY(.25);animation:eqk .9s ease-in-out infinite alternate;animation-delay:'+(i*0.08)+'s';eq.appendChild(b)}
+   const s=document.createElement('style');s.textContent='@keyframes eqk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}';document.head.appendChild(s);</script></body></html>"></iframe></div><figcaption>Wave / equalizer bars</figcaption></figure></div>
+
+  <h2>Logo reveals <span class="n">4</span></h2>
+  <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=particle-gather"></iframe></div><figcaption>Particle gather</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=stamp-impact"></iframe></div><figcaption>Stamp impact</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=chromatic-lock"></iframe></div><figcaption>Chromatic lock</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=liquid-pour"></iframe></div><figcaption>Liquid pour</figcaption></figure></div>
+
+  <h2>Animated titles <span class="n">8</span></h2>
+  <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=two-line-stack"></iframe></div><figcaption>Two-line stack with accent</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=logo-prefix"></iframe></div><figcaption>Logo-prefix slide</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=underline-write-on"></iframe></div><figcaption>Underline write-on</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=diagonal-cut"></iframe></div><figcaption>Diagonal cut wipe</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=typewriter-line"></iframe></div><figcaption>Typewriter line + sub-line</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=news-strip"></iframe></div><figcaption>News strip</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=podcast-strip"></iframe></div><figcaption>Podcast strip with avatar</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=progress-underline"></iframe></div><figcaption>Progress underline</figcaption></figure></div>
+
+  <h2>Motion graphics &amp; data-viz <span class="n">12</span></h2>
+  <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=count-up-number"></iframe></div><figcaption>Count-up number</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=bar-chart-build"></iframe></div><figcaption>Bar chart build</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=progress-ring"></iframe></div><figcaption>Progress ring</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=rolling-counter-hero"></iframe></div><figcaption>Rolling counter (hero)</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=kpi-tile"></iframe></div><figcaption>KPI tile</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=sparkline"></iframe></div><figcaption>Sparkline</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=number-trend-arrow"></iframe></div><figcaption>Number with trend arrow</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=line-chart-growth"></iframe></div><figcaption>Line chart growth</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=before-after-slider"></iframe></div><figcaption>Before / after slider</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=plexus-lite-constellation"></iframe></div><figcaption>Plexus-lite constellation</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=dust-motes-in-shaft"></iframe></div><figcaption>Dust motes in shaft</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=shadow-studio-look"></iframe></div><figcaption>Shadow Studio look</figcaption></figure></div>
+  <footer><span>Callum Sowden · 2D animation &amp; motion design</span><span>Built to order · brand-matched on request</span></footer>
+</div>
+</body></html>
