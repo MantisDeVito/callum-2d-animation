@@ -2,6 +2,7 @@
 <title>Callum Sowden — 2D Animation &amp; Motion Design</title>
 <style>
   *{margin:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{background:#0a0d12;color:#e6edf3;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
   .wrap{max-width:1180px;margin:0 auto;padding:56px 22px 80px}
   header{margin-bottom:14px}
@@ -9,7 +10,10 @@
   .role{margin-top:4px;font-size:clamp(15px,2vw,18px);font-weight:600;color:#79c0ff;letter-spacing:.2px}
   .sub{color:#9aa4b0;margin-top:12px;font-size:15.5px;max-width:680px}
   .meta{margin-top:16px;color:#6e7681;font-size:13px}
-  h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9aa4b0;margin:42px 2px 16px;display:flex;align-items:center;gap:10px}
+  .nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 4px}
+  .navbtn{font-size:13.5px;font-weight:600;color:#c9d1d9;background:#11161d;border:1px solid #222b36;border-radius:999px;padding:9px 16px;text-decoration:none;transition:.15s}
+  .navbtn:hover{border-color:#4da3ff;color:#fff;transform:translateY(-1px)}
+  h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9aa4b0;margin:42px 2px 16px;display:flex;align-items:center;gap:10px;scroll-margin-top:22px}
   h2 .n{font-size:12px;background:#161c25;border:1px solid #222b36;color:#79c0ff;border-radius:999px;padding:2px 9px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
   .c{background:#11161d;border:1px solid #222b36;border-radius:14px;overflow:hidden;transition:.18s}
@@ -21,13 +25,14 @@
 </style></head><body>
 <div class="wrap">
   <header>
-    <h1>Callum Sowden</h1>
+    <h1>Callum's 2D Animations</h1>
     <div class="role">2D Animation &amp; Motion Design</div>
-    <div class="sub">A selection of coded 2D motion-design pieces I've built from scratch — logo reveals, animated titles, kinetic type, data-viz and physics-driven motion. Every piece below plays on loop. Happy to put together a bespoke sample on your brief.</div>
+    <div class="sub">A selection of 2D motion pieces I've built from scratch.</div>
     <div class="meta">33 samples</div>
   </header>
+  <nav class="nav"><a class="navbtn" href="#sec-0">Coded originals</a><a class="navbtn" href="#sec-1">Logo reveals</a><a class="navbtn" href="#sec-2">Animated titles</a><a class="navbtn" href="#sec-3">Motion graphics &amp; data-viz</a></nav>
   
-  <h2>Coded originals <span class="n">9</span></h2>
+  <h2 id="sec-0">Coded originals <span class="n">9</span></h2>
   <div class="grid"><figure class="c"><div class="p"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset=&quot;utf-8&quot;><style>*{margin:0;box-sizing:border-box}html,body{height:100%}body{display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}.floor{position:absolute;left:12%;right:12%;bottom:14%;height:2px;background:#2a3340}
    .ball{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fc1ff,#2f7fe0);transform-origin:bottom center;will-change:transform}</style></head><body><div class=&quot;floor&quot;></div><div class=&quot;ball&quot; id=&quot;ball&quot;></div><script>const ball=document.getElementById('ball');const R=23;
    let W,H,floorY,cx; function dims(){W=innerWidth;H=innerHeight;floorY=H*0.86;cx=W/2;} dims(); addEventListener('resize',dims);
@@ -151,13 +156,13 @@
    for(let i=0;i<14;i++){const b=document.createElement('div');b.style.cssText='width:9px;height:100%;border-radius:5px;transform-origin:center;background:'+cols[i%cols.length]+';transform:scaleY(.25);animation:eqk .9s ease-in-out infinite alternate;animation-delay:'+(i*0.08)+'s';eq.appendChild(b)}
    const s=document.createElement('style');s.textContent='@keyframes eqk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}';document.head.appendChild(s);</script></body></html>"></iframe></div><figcaption>Wave / equalizer bars</figcaption></figure></div>
 
-  <h2>Logo reveals <span class="n">4</span></h2>
+  <h2 id="sec-1">Logo reveals <span class="n">4</span></h2>
   <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=particle-gather"></iframe></div><figcaption>Particle gather</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=stamp-impact"></iframe></div><figcaption>Stamp impact</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=chromatic-lock"></iframe></div><figcaption>Chromatic lock</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/logos.html?solo=liquid-pour"></iframe></div><figcaption>Liquid pour</figcaption></figure></div>
 
-  <h2>Animated titles <span class="n">8</span></h2>
+  <h2 id="sec-2">Animated titles <span class="n">8</span></h2>
   <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=two-line-stack"></iframe></div><figcaption>Two-line stack with accent</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=logo-prefix"></iframe></div><figcaption>Logo-prefix slide</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=underline-write-on"></iframe></div><figcaption>Underline write-on</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=diagonal-cut"></iframe></div><figcaption>Diagonal cut wipe</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=typewriter-line"></iframe></div><figcaption>Typewriter line + sub-line</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=news-strip"></iframe></div><figcaption>News strip</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=podcast-strip"></iframe></div><figcaption>Podcast strip with avatar</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/lower-thirds.html?solo=progress-underline"></iframe></div><figcaption>Progress underline</figcaption></figure></div>
 
-  <h2>Motion graphics &amp; data-viz <span class="n">12</span></h2>
+  <h2 id="sec-3">Motion graphics &amp; data-viz <span class="n">12</span></h2>
   <div class="grid"><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=count-up-number"></iframe></div><figcaption>Count-up number</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=bar-chart-build"></iframe></div><figcaption>Bar chart build</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=progress-ring"></iframe></div><figcaption>Progress ring</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=rolling-counter-hero"></iframe></div><figcaption>Rolling counter (hero)</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=kpi-tile"></iframe></div><figcaption>KPI tile</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=sparkline"></iframe></div><figcaption>Sparkline</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=number-trend-arrow"></iframe></div><figcaption>Number with trend arrow</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=line-chart-growth"></iframe></div><figcaption>Line chart growth</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=before-after-slider"></iframe></div><figcaption>Before / after slider</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=plexus-lite-constellation"></iframe></div><figcaption>Plexus-lite constellation</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=dust-motes-in-shaft"></iframe></div><figcaption>Dust motes in shaft</figcaption></figure><figure class="c"><div class="p"><iframe loading="lazy" sandbox="allow-scripts allow-same-origin" src="https://effects-library-public.vercel.app/mograph.html?solo=shadow-studio-look"></iframe></div><figcaption>Shadow Studio look</figcaption></figure></div>
   <footer><span>Callum Sowden · 2D animation &amp; motion design</span><span>Built to order · brand-matched on request</span></footer>
 </div>
